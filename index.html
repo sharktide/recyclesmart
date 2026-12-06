@@ -1,60 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RecycleAI</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="icon" href="favicon2.ico" type="image/x-icon">
-  </head>
-  <body>
-    <header>Attention: Thermo Fisher JIC Reviewers: This site was updated on 06/21/25 for STYLING changes only. You can view the old site <a href="/legacy.html">here</a></header>
-    <nav>
-      <ul>
-        <li><a href="/" class="active">Home</a></li>
-        <li><a href="/download">Download</a></li>
-        <li><a href="https://github.com/sharktide/" target="_blank">Github</a></li>
-        <li><a href="https://huggingface.co/spaces/sharktide/recycleai-api/tree/main" target="_blank">API</a></li>
-      </ul>
-    </nav>
-
-    <div class="container">
-      <h1>RecycleAI</h1>
-
-      <div id="drop-area">
-        <p>Drag & Drop an image here, or click below this text to select one</p>
-        <input type="file" id="fileInput" name="fileInput" accept="image/*" />
-      </div>
-
-      <p id="fileStatus" style="margin-top: 10px; font-style: italic; color: #555;"></p>
-
-      <div id="webcamContainer" style="text-align: center; margin-top: 20px;"></div>
-
-      <div>
-        <button id="switchToWebcam">Switch to Webcam</button>
-        <button id="switchToFile" style="display:none;">Switch to File</button>
-        <button id="takePictureButton" style="display:none;">Take Picture</button>
-      </div>
-
-      <div>
-        <button id="clearSelectorButton">Clear Selected Files</button>
-      </div>
-      <div>
-        <button id="predictButton">Predict</button>
-      </div>
-
-      <div id="result">
-        <h2>Prediction Result:</h2>
-        <p id="prediction">No result yet.</p>
-      </div>
-
-      <div id="spinner"></div>
-
-      <canvas id="canvas"></canvas>
-
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RecycleSmart is a computer vision research project exploring how convolutional neural networks can classify household recyclable materials and help reduce recycling contamination.">
+<meta name="theme-color" content="#f5f5ed">
+<title>RecycleSmart — Computer vision for better recycling</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+<script src="scripts.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#183d2c"/><g fill="none" stroke="#e1edaa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16l5-8h6l5 8m-6-2 6 2 1-6M28 23l4 7-3 5H19m4-5-4 5 5 3M13 30H7l-3-5 5-9m-1 7 1-7-6 2" transform="translate(2 0) scale(.9)"/></g></svg><span>RecycleSmart</span></a>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#method">Methodology</a><a href="#results">Results</a><a href="download.html">Downloads</a></nav>
+    <a class="button small" href="#demo">Try classifier <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Computer vision &amp; environmental research</p>
+      <h1 id="hero-title">A smarter way<br>to <em>recycle.</em></h1>
+      <p class="lead">Exploring how deep learning can recognize household recyclable materials and help people make better sorting decisions.</p>
+      <div class="actions"><a class="button" href="#research">Explore the research <span aria-hidden="true">↓</span></a><a class="button outline" href="#demo">Try the model</a></div>
     </div>
-
-    <script src="scripts.js"></script>
-  </body>
+    <figure class="hero-art">
+      <svg viewBox="0 0 560 430" role="img" aria-labelledby="art-title art-desc">
+        <title id="art-title">From discarded material to machine perception</title>
+        <desc id="art-desc">Illustrated glass bottle, aluminum can and folded paperboard surrounded by computer vision framing guides. A conceptual illustration, not an actual model output.</desc>
+        <defs>
+          <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#b1c2ad" stroke-opacity=".14"/></pattern>
+          <linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#50816a"/><stop offset=".43" stop-color="#9fc5a0"/><stop offset=".62" stop-color="#76a88b"/><stop offset="1" stop-color="#34664e"/></linearGradient>
+          <linearGradient id="metal"><stop stop-color="#7d8c85"/><stop offset=".35" stop-color="#f0eee2"/><stop offset=".65" stop-color="#a8b5ad"/><stop offset="1" stop-color="#687c73"/></linearGradient>
+          <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e3c698"/><stop offset="1" stop-color="#98774e"/></linearGradient>
+        </defs>
+        <rect width="560" height="430" fill="#18382c"/><rect width="560" height="430" fill="url(#grid)"/>
+        <circle cx="281" cy="222" r="174" fill="none" stroke="#adcfad" stroke-opacity=".24" stroke-dasharray="3 8"/>
+        <ellipse cx="280" cy="347" rx="197" ry="20" fill="#0d261d" opacity=".7"/>
+        <g transform="translate(82 77) rotate(-10 78 145)">
+          <path d="M56 30h37v66c0 17 10 23 24 38 9 10 13 22 13 39v91q0 18-17 18H36q-17 0-17-18v-91c0-17 5-29 14-39 14-15 23-21 23-38Z" fill="url(#glass)" stroke="#b9d2b3" stroke-width="1.3"/>
+          <rect x="52" y="13" width="45" height="21" rx="4" fill="#d9dfae"/>
+          <path d="M36 160q-6 12-6 30v63" stroke="#d2f0ca" stroke-width="6" stroke-linecap="round" opacity=".55" fill="none"/>
+          <rect x="19" y="187" width="111" height="56" fill="#dfe8c8" opacity=".85"/><path d="M39 207h70m-70 10h48" stroke="#406b51" stroke-width="2"/>
+        </g>
+        <g transform="translate(230 142) rotate(8 55 102)">
+          <rect x="0" y="13" width="109" height="190" rx="19" fill="url(#metal)" stroke="#d9e0d4"/>
+          <ellipse cx="54.5" cy="15" rx="51" ry="13" fill="#bac5ba" stroke="#eef0e4"/>
+          <ellipse cx="55" cy="15" rx="38" ry="8" fill="#899e90"/><rect x="46" y="9" width="22" height="10" rx="5" fill="none" stroke="#e4e9dc" stroke-width="2"/>
+          <path d="M0 64h109v89H0z" fill="#d6df9e"/><path d="M17 105h75m-75 11h56" stroke="#3e5943" stroke-width="2"/><path d="M12 178h85" stroke="#e6eadf" stroke-width="2"/>
+        </g>
+        <g transform="translate(355 169) rotate(-8 76 84)">
+          <path d="M3 46 67 9l84 31v112l-64 33L3 150Z" fill="url(#paper)" stroke="#e0c9a7"/>
+          <path d="M3 46l84 32 64-38M87 78v107M67 9l18 36 66-5" fill="none" stroke="#765b3d" stroke-width="2"/>
+          <path d="M15 97l58 22v20l-58-22z" fill="#e9d8b4"/><path d="m25 108 39 15" stroke="#8d7958" stroke-width="2"/>
+        </g>
+        <g fill="none" stroke="#dceca5" stroke-width="1.5" opacity=".85"><path d="M59 119V87h33m83 0h35v32M59 318v35h33m83 0h35v-35"/><path d="M222 161v-30h29m77 0h29v30M222 322v31h29m77 0h29v-31"/><path d="M366 187v-23h24m101 0h24v23M366 328v25h24m101 0h24v-25"/></g>
+        <g font-family="system-ui,sans-serif" font-size="12" font-weight="600"><rect x="59" y="63" width="60" height="23" fill="#dceca5" rx="3"/><text x="69" y="79" fill="#19392b">Glass</text><rect x="222" y="107" width="60" height="23" fill="#dceca5" rx="3"/><text x="232" y="123" fill="#19392b">Metal</text><rect x="366" y="140" width="91" height="23" fill="#dceca5" rx="3"/><text x="376" y="156" fill="#19392b">Paperboard</text></g>
+        <path d="M22 33V20h13m490 0h13v13M22 397v13h13m490 0h13v-13" fill="none" stroke="#dbe8c4" opacity=".5"/>
+        <text x="36" y="402" font-family="system-ui,sans-serif" font-size="10" fill="#c6d4bf">MATERIAL RECOGNITION / CONCEPT</text>
+      </svg>
+      <figcaption>Computer vision applied to everyday materials. Conceptual illustration.</figcaption>
+    </figure>
+  </section>
+  <div class="metrics shell" aria-label="Research at a glance">
+    <div><strong>7,500</strong><span>Images in the dataset</span></div><div><strong>80%</strong><span>Reported classification accuracy</span></div><div><strong>5</strong><span>Material categories</span></div><div><strong>CNN</strong><span>Built with TensorFlow</span></div>
+  </div>
+  <section class="section shell editorial" id="research">
+    <div><p class="eyebrow">01 / The research</p><h2>Recycling starts with recognizing the material.</h2></div>
+    <div><p class="large-copy">Contamination begins when materials enter the wrong waste stream. Incorrectly sorted items can compromise recycling loads and divert recoverable material to landfills.</p><p>RecycleSmart investigates whether a convolutional neural network (CNN) can identify household recyclables from photographs. The aim is to make informed recycling decisions more accessible in homes and offices.</p><details class="abstract"><summary>Research abstract <span aria-hidden="true">+</span></summary><h3>Smart Recycling: Building a CNN for Classifying Household Recyclables</h3><p>The project created a dataset of 7,500 images and trained a deep learning model using TensorFlow to classify five types of household recyclable material. The study reports correct classification in 80% of cases involving those categories. It explores AI as an accessible way to guide sorting decisions and potentially reduce recycling contamination.</p><p class="note">Adapted from the project research abstract.</p></details></div>
+  </section>
+  <section class="method section" id="method">
+    <div class="shell">
+      <p class="eyebrow">02 / Methodology</p><h2>Teaching a model to see materials.</h2><p class="section-intro">The project combines a purpose-built image dataset with a TensorFlow convolutional neural network.</p>
+      <div class="pipeline">
+        <article><span class="step">01</span><svg viewBox="0 0 180 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="32" y="13" width="96" height="68" rx="4"/><rect x="44" y="21" width="96" height="68" rx="4" fill="#e5ebdf"/><rect x="56" y="29" width="96" height="68" rx="4" fill="#f5f5ed"/><path d="m63 84 23-24 17 15 15-22 26 31"/><circle cx="80" cy="47" r="6"/></g></svg><h3>Build the dataset</h3><p>Collect 7,500 images representing the five target material categories.</p></article>
+        <article><span class="step">02</span><svg viewBox="0 0 180 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 28l32-14v65L15 93zM54 32l29-12v54L54 86zM90 37l25-10v44l-25 10zM122 42l19-8v33l-19 8z"/><path d="m47 46 7 7m29-5 7 6m25-4 7 6m19-1h23m-7-6 7 6-7 6"/></g></svg><h3>Train the CNN</h3><p>Use TensorFlow to learn visual patterns that distinguish the material classes.</p></article>
+        <article><span class="step">03</span><svg viewBox="0 0 180 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="17" y="13" width="145" height="77" rx="5"/><path d="M30 31h35m-35 13h35m-35 13h35m-35 13h35m-35 13h35"/><path d="M77 31h69" stroke-width="6"/><path d="M77 44h20m-20 13h36m-36 13h12m-12 13h25" opacity=".45" stroke-width="5"/></g></svg><h3>Classify the image</h3><p>Assign a material category and assess how often the trained model is correct.</p></article>
+      </div>
+      <p class="note diagram-note">Conceptual workflow; network layers and training parameters are not specified in the abstract.</p>
+    </div>
+  </section>
+  <section class="section shell" id="results">
+    <p class="eyebrow">03 / Findings</p>
+    <div class="findings">
+      <div class="result-visual"><div class="ring" role="img" aria-label="80 percent reported classification accuracy"><div><strong>80<span>%</span></strong><span>reported accuracy</span></div></div><p>Classification accuracy reported in the research abstract.</p></div>
+      <div class="result-copy"><h2>Promising results, with room to improve.</h2><p class="large-copy">The model correctly categorized images about four out of five times when the material belonged to one of the five studied classes.</p><p>This provides an initial indication of how AI might assist everyday recycling. It does not establish performance on unfamiliar materials, mixed waste or real-world recycling contamination rates.</p><p class="note">The abstract does not report a train/test split, per-class accuracy, or external validation. These are important areas for further evaluation.</p></div>
+    </div>
+    <h3 class="class-heading">Five material classes</h3>
+    <div class="material-list">
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 6h14v17l9 10v23H16V33l9-10z" fill="#9dbba5" stroke="#264c39" stroke-width="1.5"/><path d="M23 7h18M21 39h22" stroke="#264c39" stroke-width="2"/></svg><h3>Glass</h3><p>Bottles and jars</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="12" width="28" height="43" rx="5" fill="#b6c5b9" stroke="#264c39" stroke-width="1.5"/><ellipse cx="32" cy="13" rx="14" ry="5" fill="#e7e9dd" stroke="#264c39"/><path d="M19 27h26m-26 12h26" stroke="#264c39"/></svg><h3>Metal</h3><p>Cans and metal items</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 20l23-12 23 12v31L32 61 9 51z" fill="#d5b98d" stroke="#745a3a" stroke-width="1.5"/><path d="m9 20 23 12 23-12M32 32v29M20 14l24 12" fill="none" stroke="#745a3a"/></svg><h3>Paperboard</h3><p>Cartons and packaging</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 24l10-11h30l10 11v12l-6 15H13L7 36z" fill="#e2e7d9" stroke="#57705c" stroke-width="1.5"/><path d="M7 27h50M13 38h38" stroke="#57705c"/><path d="M23 18h18" stroke="#8b9e8c" stroke-width="2"/></svg><h3>Polystyrene plastic</h3><p>Polystyrene packaging</p></article>
+      <article><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 6h12v10l10 13v25q-16 8-32 0V29l10-13z" fill="#c8dbb4" stroke="#40644b" stroke-width="1.5"/><path d="M24 6h16M16 34h32m-32 12h32" stroke="#40644b" stroke-width="1.5"/></svg><h3>Other recyclable plastic</h3><p>Other plastics in the dataset</p></article>
+    </div>
+    <p class="note">Examples are illustrative. A material category is not a guarantee of local recyclability.</p>
+  </section>
+  <section class="impact section"><div class="shell editorial"><div><p class="eyebrow">04 / Significance</p><h2>From computer vision to more informed decisions.</h2></div><div><p class="large-copy">The longer-term goal is to help people sort waste correctly before it reaches the recycling stream.</p><p>Lightweight, accessible image classification could complement local recycling guidance in homes and workplaces. Further testing with real-world images, diverse lighting and packaging, and local acceptance rules would be needed before deploying it as a reliable sorting tool.</p></div></div></section>
+  <section class="section shell" id="demo">
+    <p class="eyebrow">05 / Interactive demonstration</p><h2>Put the classifier to the test.</h2><p class="section-intro">Upload a photo or capture one with your camera. Classify the full image, or detect objects and select one to classify.</p>
+    <div class="demo-panel">
+      <div class="demo-input">
+        <div class="demo-top"><h3>Input image</h3><button id="clearSelectorButton" class="text-button" type="button" disabled>Clear</button></div>
+        <div id="drop-area" class="drop-area"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="5"/><circle cx="18" cy="18" r="3"/><path d="m10 35 10-10 7 7 6-8 5 7"/></svg><strong>Drop a photo here</strong><label class="button outline" for="fileInput">Choose image</label><input class="visually-hidden" type="file" id="fileInput" accept="image/*"><span class="note">Image files up to 15 MB</span></div>
+        <p id="fileStatus" class="note" aria-live="polite"></p>
+        <div id="webcamContainer" hidden></div><canvas id="canvas" hidden aria-label="Uploaded image and detected object outlines"></canvas>
+        <div class="actions"><button id="switchToWebcam" class="button outline" type="button">Use camera</button><button id="takePictureButton" class="button" type="button" hidden disabled>Capture photo</button><button id="switchToFile" class="button outline" type="button" hidden>Close camera</button></div>
+        <p class="note">Images are sent to the hosted inference services only when you choose detection or classification. Avoid including personal information.</p>
+      </div>
+      <div class="demo-output">
+        <h3>Analysis</h3><p class="note">Optional object detection lets you isolate a material before running the classifier.</p>
+        <button id="detectButton" class="button outline" type="button" disabled>Detect objects</button>
+        <label for="objectSelect">Classification target</label><select id="objectSelect" disabled><option value="">Whole image</option></select>
+        <button id="predictButton" class="button" type="button" disabled>Classify material <span aria-hidden="true">↗</span></button>
+        <div id="result" class="prediction-box" role="status" aria-live="polite"><span class="note">Model prediction</span><p id="prediction">No result yet.</p><div id="spinner" hidden aria-hidden="true"></div></div>
+        <p id="demoStatus" class="note" role="status" aria-live="polite"></p>
+        <p class="note">This is an experimental demonstration, not a disposal recommendation. Check local recycling rules before placing items in a bin.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><div><a class="brand" href="./">RecycleSmart</a><p>Computer vision for household recycling.</p></div><div class="footer-links"><a href="https://github.com/sharktide/recyclesmart">Website source ↗</a><a href="https://huggingface.co/spaces/sharktide/recycleai-api/tree/main">Inference API ↗</a><a href="download.html">Downloads</a><a href="legacy.html">Original demo</a></div></div></footer>
+</body>
 </html>
